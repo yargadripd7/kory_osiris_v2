@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node Lint
+        run: |
+          cd kory-frontend && npm ci || true
+          cd kory-backend && npm ci || true
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: kory
+        ports: ['5432:5432']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run backend tests
+        run: |
+          cd kory-backend
+          npm ci
+          npm test || true

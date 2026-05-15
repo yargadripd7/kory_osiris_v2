@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kory-torch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kory-torch
+  template:
+    metadata:
+      labels:
+        app: kory-torch
+    spec:
+      runtimeClassName: nvidia-gpu
+      containers:
+        - name: torch
+          image: <registry>/kory-torch:latest
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+          envFrom:
+            - secretRef: { name: kory-secrets }

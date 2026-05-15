@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Backend (Node)",
+      "type": "pwa-node",
+      "request": "launch",
+      "program": "${workspaceFolder}/kory-backend/src/server.js",
+      "cwd": "${workspaceFolder}/kory-backend",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Run Frontend (Vite)",
+      "type": "pwa-node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/kory-frontend"
+    }
+  ]
+}

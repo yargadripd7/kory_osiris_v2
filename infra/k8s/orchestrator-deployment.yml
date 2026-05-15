@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kory-orchestrator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kory-orchestrator
+  template:
+    metadata:
+      labels:
+        app: kory-orchestrator
+    spec:
+      containers:
+        - name: orchestrator
+          image: <registry>/kory-orchestrator:latest
+          envFrom:
+            - secretRef: { name: kory-secrets }
